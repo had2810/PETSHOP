@@ -1,0 +1,242 @@
+﻿@model DoAnLTW.Models.Category
+@{
+    ViewData["Title"] = "Sửa Danh Mục";
+    Layout = "~/Areas/Admin/Views/Shared/layoutAdmin.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    /* General page styling */
+    body {
+        background-color: #000000; /* Black background */
+        color: #FFFFFF; /* White text */
+        font-family: 'Arial', sans-serif;
+    }
+
+    h2 {
+        color: #FFD700; /* Gold heading */
+        border-bottom: 2px solid #FFD700;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    }
+
+        h2.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Form styling */
+    .form-container {
+        background-color: #FFFFFF; /* White form background */
+        color: #000000; /* Black text */
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        border: 1px solid #FFD700; /* Gold border */
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            color: #000000; /* Black label text */
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+    .form-control {
+        background-color: #F5F5F5; /* Light gray input background */
+        border: 1px solid #000000; /* Black border */
+        color: #000000; /* Black text */
+        border-radius: 5px;
+        padding: 8px;
+    }
+
+        .form-control:focus {
+            border-color: #FFD700; /* Gold border on focus */
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            background-color: #FFFFFF; /* White background on focus */
+        }
+
+    /* Image styling */
+    img {
+        border-radius: 5px;
+        border: 1px solid #000000; /* Black border */
+        margin-bottom: 10px;
+        max-width: 100px;
+        height: auto;
+    }
+
+    /* Button styling */
+    .btn-success {
+        background-color: #FFD700; /* Gold background */
+        border-color: #FFD700;
+        color: #000000; /* Black text */
+        font-weight: bold;
+        padding: 8px 16px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-success:hover {
+            background-color: #E6C200; /* Darker gold on hover */
+            border-color: #E6C200;
+            color: #000000;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+
+    .btn-secondary {
+        background-color: #000000; /* Black background */
+        border-color: #FFD700; /* Gold border */
+        color: #FFD700; /* Gold text */
+        padding: 8px 16px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-secondary:hover {
+            background-color: #333333; /* Darker black on hover */
+            border-color: #FFD700;
+            color: #FFD700;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+
+    /* Validation error styling */
+    .text-danger {
+        color: #FFD700 !important; /* Gold error text */
+        font-size: 0.85rem;
+    }
+
+    .field-validation-error {
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* Alert styling */
+    .alert-success {
+        background-color: #FFD700; /* Gold background */
+        color: #000000; /* Black text */
+        border-color: #FFD700;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    }
+
+        .alert-success.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .alert-danger {
+        background-color: #000000; /* Black background */
+        color: #FFD700; /* Gold text */
+        border: 1px solid #FFD700; /* Gold border */
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    }
+
+        .alert-danger.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Responsive adjustments */
+
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        font-size: 0.9rem;
+        padding: 6px;
+    }
+
+    .btn-success, .btn-secondary {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    img {
+        max-width: 80px;
+    }
+
+    }
+</style>
+
+<div class="container-fluid">
+    <h2 class="visible">Sửa Danh Mục</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success visible" role="alert">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger visible" role="alert">@TempData["Error"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="form-container">
+                <form asp-action="Edit" asp-controller="Category" asp-area="Admin" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="CategoryId" />
+                    <input type="hidden" asp-for="ImageUrl" /> <!-- Giữ giá trị ImageUrl cũ -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="control-label">Tên Danh Mục</label>
+                        <input asp-for="Name" class="form-control" placeholder="Nhập tên danh mục" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">Hình ảnh hiện tại</label>
+                        @if (!string.IsNullOrEmpty(Model?.ImageUrl))
+                        {
+                            <div>
+                                <img src="@Model.ImageUrl" alt="@Model.Name" />
+                            </div>
+                        }
+                        else
+                        {
+                            <p>Chưa có hình ảnh</p>
+                        }
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">Thay đổi hình ảnh (nếu muốn)</label>
+                        <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+                        <span class="text-danger" asp-validation-for="ImageUrl"></span>
+                    </div>
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Cập nhật</button>
+                        <a asp-action="Index" asp-controller="Category" asp-area="Admin" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay lại</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const elements = document.querySelectorAll('.visible');
+            elements.forEach(element => {
+                element.classList.add('visible');
+            });
+        });
+    </script>
+}
